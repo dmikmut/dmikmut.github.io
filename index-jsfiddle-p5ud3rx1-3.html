@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>val</title>
+
+  <style>
+    body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+
+  background: linear-gradient(
+    120deg,
+    #ff4d8d,
+    #ff8fab,
+    #c77dff,
+    #7b2cbf
+  );
+  background-size: 500% 500%;
+  animation: gradientMove 14s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  color: white;
+  font-size: 3rem;
+  text-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin: 20px 0;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+}
+
+.button-area {
+  position: relative;
+  width: 80vw;
+  max-width: 600px;
+  height: 200px;
+}
+
+button {
+  padding: 15px 32px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  position: absolute;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.07);
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #00e676, #1de9b6);
+  color: white;
+  left: 30%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#noBtn {
+  background: linear-gradient(135deg, #ff1744, #ff6f91);
+  color: white;
+  left: 55%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* YES SCREEN */
+.yes-screen {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    120deg,
+    #ff4d8d,
+    #ff8fab,
+    #c77dff,
+    #7b2cbf
+  );
+  background-size: 500% 500%;
+  animation: gradientMove 14s ease infinite;
+}
+
+.yes-screen img {
+  width: 320px;
+  border-radius: 22px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  animation: popIn 0.8s ease forwards;
+  z-index: 2;
+}
+
+.yes-text {
+  margin-top: 25px;
+  font-size: 1.6rem;
+  color: white;
+  max-width: 80%;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  z-index: 2;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+/* CONFETTI + HEARTS */
+.confetti, .heart {
+  position: absolute;
+  top: -20px;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+.confetti {
+  width: 8px;
+  height: 14px;
+  background-color: white;
+  opacity: 0.8;
+}
+
+.heart {
+  font-size: 20px;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+  </style>
+
+  
+</head>
+<body>
+  <h1>Will you be my Valentine? </h1>
+
+  <!-- MAIN GIF -->
+  <img src="https://tenor.com/view/hannah-bear-cute-donuts-bear-hungry-gif-16618951.gif">
+
+  <div class="button-area" id="area">
+    <button id="yesBtn">yes </button>
+    <button id="noBtn">no </button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+const area = document.getElementById("area");
+const yesBtn = document.getElementById("yesBtn");
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+
+function moveNoButton() {
+  const areaRect = area.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+
+  const maxX = areaRect.width - btnRect.width;
+  const maxY = areaRect.height - btnRect.height;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div class="yes-screen" id="yesScreen">
+      <img src="https://tenor.com/view/we-bare-bears-ice-bear-grizz-clap-clapping-gif-25540314.gif">
+      <div class="yes-text">
+        thank you lol <br>
+        
+      </div>
+    </div>
+  `;
+
+  startConfetti();
+});
+
+function startConfetti() {
+  const screen = document.getElementById("yesScreen");
+
+  setInterval(() => {
+    const confetti = document.createElement("div");
+    confetti.className = Math.random() > 0.5 ? "confetti" : "heart";
+    confetti.innerHTML = confetti.className === "heart" ? "💖" : "";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.animationDuration = 3 + Math.random() * 4 + "s";
+    confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+
+    screen.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 7000);
+  }, 200);
+}
+
+  </script>
+</body>
+</html>
